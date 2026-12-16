@@ -170,7 +170,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
   padding: 70px 20px 90px;
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
   image-rendering: pixelated;
 }
 .section-inner { position: relative; max-width: 1180px; margin: 0 auto; image-rendering: auto; }
@@ -557,6 +556,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
   background: var(--brass-light);
   opacity: 0;
   animation: dust var(--t, 14s) linear var(--d, 0s) infinite;
+  will-change: transform, opacity;
 }
 @keyframes dust {
   0%   { transform: translate(0, 0); opacity: 0; }
@@ -586,13 +586,8 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
   0%   { opacity: 0; transform: translateY(-10px) scale(1.4); }
   100% { opacity: 1; transform: none; }
 }
-/* candle-light flicker on headings */
-.title-plate h1 { animation: flicker 4s steps(1) infinite; }
-@keyframes flicker {
-  0%, 100% { text-shadow: 4px 4px 0 var(--ink), 0 0 12px rgba(246, 207, 110, .35); }
-  47%      { text-shadow: 4px 4px 0 var(--ink), 0 0 4px rgba(246, 207, 110, .15); }
-  52%      { text-shadow: 4px 4px 0 var(--ink), 0 0 16px rgba(246, 207, 110, .45); }
-}
+/* soft candle-light glow on headings */
+.title-plate h1 { text-shadow: 4px 4px 0 var(--ink), 0 0 12px rgba(246, 207, 110, .35); }
 .title-plate.in .subtitle { animation: fade-in .8s steps(5) .9s both; }
 .title-plate .subtitle::after { content: "_"; margin-left: 4px; color: var(--brass-light); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -616,12 +611,13 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 /* shine sweep across main buttons */
 .pixel-btn { overflow: hidden; }
 .pixel-btn::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 25%;
-  background: rgba(255, 255, 255, .35); transform: skewX(-20deg);
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 25%;
+  background: rgba(255, 255, 255, .35);
+  transform: translateX(-150%) skewX(-20deg);
   animation: shine 3.5s steps(10) infinite;
 }
-.pixel-btn.alt::before, .pixel-btn:disabled::before { display: none; }
-@keyframes shine { 0%, 70% { left: -40%; } 100% { left: 130%; } }
+.pixel-btn.alt::before, .pixel-btn:disabled::before, .pixel-btn.small::before { display: none; }
+@keyframes shine { 0%, 70% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(520%) skewX(-20deg); } }
 
 /* panels lift when hovered */
 .how-grid .panel { transition: transform .15s steps(3); }
@@ -642,8 +638,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 }
 
 /* formula box glows softly */
-.formula { animation: glow 3s steps(6) infinite alternate; }
-@keyframes glow { to { box-shadow: 0 0 18px rgba(226, 169, 59, .35); } }
+.formula { box-shadow: 0 0 18px rgba(226, 169, 59, .3); }
 
 /* book card slides out like pulling it from a shelf */
 .book-card { animation: pull .45s steps(5) both; }
@@ -659,6 +654,10 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 .console-in input:not(:disabled) { caret-color: var(--brass-light); }
 .console-in:has(input:not(:disabled)) .prompt { animation: blink .8s steps(1) infinite; }
 
+/* sections off screen pause their looping animations */
+.section.offscreen *, .section.offscreen *::before, .section.offscreen *::after { animation-play-state: paused !important; }
+.section.offscreen .dust-layer { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal, .title-plate h1 .ch { opacity: 1 !important; transform: none !important; }
@@ -669,7 +668,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 @media (max-width: 960px) {
   .scanner-grid, .how-grid { grid-template-columns: 1fr; }
   .dev-grid { grid-template-columns: repeat(2, 1fr); }
-  .section { background-attachment: scroll; }
 }
 @media (max-width: 640px) {
   body { font-size: 20px; }
