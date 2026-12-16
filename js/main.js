@@ -136,10 +136,6 @@ function setupAnimations() {
       const box = el.getBoundingClientRect();
       if (box.top < bottom && box.bottom > 0) el.classList.add("in");
     });
-    if (items.every(el => el.classList.contains("in"))) {
-      window.removeEventListener("scroll", queueReveal);
-      window.removeEventListener("resize", queueReveal);
-    }
   };
   const queueReveal = () => {
     if (!pending) {
@@ -156,7 +152,7 @@ function setupAnimations() {
   document.querySelectorAll(".section").forEach(section => {
     const layer = document.createElement("div");
     layer.className = "dust-layer";
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 16; i++) {
       const d = document.createElement("span");
       d.className = "dust";
       d.style.left = Math.random() * 100 + "%";
@@ -168,10 +164,4 @@ function setupAnimations() {
     }
     section.prepend(layer);
   });
-
-  // pause the looping animations of sections that aren't on screen
-  const visibility = new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.target.classList.toggle("offscreen", !entry.isIntersecting));
-  });
-  document.querySelectorAll(".section").forEach(section => visibility.observe(section));
 }
