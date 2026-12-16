@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISBN 13 Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Top navigation (library shelf tabs) ===== -->
+  <header class="topbar">
+    <a href="#scanner" class="brand" data-sfx="click">
+      <span class="brand-book"></span>
+      <span>ISBN 13 SCANNER</span>
+    </a>
+    <nav class="nav">
+      <a href="#scanner" data-sfx="click">Scanner</a>
+      <a href="#logic" data-sfx="click">Logic</a>
+      <a href="#how" data-sfx="click">How it works</a>
+      <a href="#developers" data-sfx="click">Developers</a>
+    </nav>
+    <button id="soundToggle" class="pixel-btn small" title="Toggle sound effects">♪ ON</button>
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- 1. ISBN-13 SCANNER                                     -->
+  <!-- ===================================================== -->
+  <section id="scanner" class="section bg-scanner">
+    <div class="section-inner">
+      <div class="title-plate">
+        <h1>ISBN-13 Scanner</h1>
+        <p class="subtitle">Type an ISBN-13 or scan the barcode on the back of a book. We'll check it, then search the catalog.</p>
+      </div>
+
+      <div class="scanner-grid">
+        <!-- Input card -->
+        <div class="panel parchment">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-mode="manual" data-sfx="click">⌨ Type it</button>
+            <button class="tab" data-mode="camera" data-sfx="click">◉ Camera</button>
+          </div>
+
+          <!-- manual -->
+          <div class="mode mode-manual active">
+            <label for="isbnInput" class="label">Enter ISBN-13</label>
+            <form id="isbnForm" class="isbn-form" autocomplete="off">
+              <input id="isbnInput" class="pixel-input" type="text" inputmode="numeric"
+                     placeholder="978-0-306-40615-7" maxlength="20">
+              <button class="pixel-btn" type="submit">CHECK</button>
+            </form>
+            <p class="hint">Dashes and spaces are fine. Try a sample:
+              <button class="link-btn sample" data-isbn="9780306406157">978-0-306-40615-7</button>
+              <button class="link-btn sample" data-isbn="9780439708180">978-0-439-70818-0</button>
+              <button class="link-btn sample" data-isbn="9780306406158">978-0-306-40615-8 (bad)</button>
+            </p>
+          </div>
+
+          <!-- camera -->
+          <div class="mode mode-camera">
+            <div class="camera-box">
+              <video id="cameraVideo" playsinline muted></video>
+              <div class="scan-line"></div>
+              <p id="cameraIdle" class="camera-idle">Camera is off</p>
+            </div>
+            <div class="camera-actions">
+              <button id="startCamera" class="pixel-btn">START CAMERA</button>
+              <button id="stopCamera" class="pixel-btn alt" disabled>STOP</button>
+              <label class="pixel-btn alt file-btn">
+                UPLOAD PHOTO
+                <input id="barcodeFile" type="file" accept="image/*" hidden>
+              </label>
+            </div>
+            <p id="cameraStatus" class="hint">Point the camera at the EAN-13 barcode (the one under the ISBN number). Hold it steady and fill the box.</p>
+          </div>
+        </div>
+
+        <!-- Result card -->
+        <div class="panel dark" id="resultPanel">
+          <h2 class="panel-title">Card Catalog</h2>
+          <div id="resultBox" class="result-box">
+            <p class="placeholder-text">No ISBN checked yet. Your result will appear here.</p>
+          </div>
+          <div id="bookBox" class="book-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 2. LOGIC FORMULATION                                   -->
+  <!-- ===================================================== -->
+  <section id="logic" class="section bg-logic">
+    <div class="section-inner">
+      <div class="title-plate">
+        <h1>Logic Formulation</h1>
+        <p class="subtitle">How the idea went from pseudocode, to Java, to the JavaScript running this page.</p>
+      </div>
+
+      <div class="steps">
+        <div class="logic-row">
+          <!-- STEP 2: Java (left) -->
+        <div class="step step-java">
+          <div class="step-badge">STEP 2</div>
+          <div class="panel dark">
+            <h2 class="panel-title">Java</h2>
+            <p class="step-note light">Three Java versions, one per file. Press <b>RUN</b> to start one, then type into its console like you would in a terminal.</p>
+            <div class="java-list" id="javaList"></div>
+          </div>
+        </div>
+
+        <div class="step-arrow side" aria-hidden="true">◀</div>
+
+          <!-- STEP 1: Pseudocode (right) -->
+        <div class="step step-pseudo">
+          <div class="step-badge">STEP 1</div>
+          <div class="panel parchment">
+            <h2 class="panel-title ink">Pseudocode</h2>
+            <p class="step-note">Source: <em>MMW pseudo_ISBN13 verification.pdf</em></p>
+            <pre class="paper-sheet">START
+    SET String ISBN to " "
+    SET String Array newISBN to " "
+
+    DISPLAY "Input ISBN Number (add a space for every digit): "
+
+    READ ISBN
+
+    SET newISBN to Split &amp; Trim (ISBN)
+
+        WHILE 0 &gt;= newISBN.length &gt;= 10
+
+            DISPLAY "Enter a valid number (0-9): "
+
+            READ ISBN
+
+        ENDWHILE
+
+    SET Even = (newISBN[1] + newISBN [3] + newISBN[5] + newISBN[7] + newISBN[9] +
+                newISBN[11] ) * 3
+    SET Odd  = newISBN[0] + newISBN[2] + newISBN[4] + newISBN[6] + newISBN[8] +
+               newISBN[10]
+
+    SET Sum   = Even + Odd
+    SET Mod   = Sum % 10
+    SET Check = 10 - Mod
+
+    IF Check == newISBN[12] &amp;&amp; newISBN[0] == 9 &amp;&amp; newISBN[1] == 7 &amp;&amp; (newISBN[2]
+       == 8 || newISBN[2] == 9)
+
+        DISPLAY "Valid ISBN Number"
+
+    ELSE
+
+        DISPLAY "Invalid ISBN Number"
+END</pre>
+          </div>
+        </div>
+        </div>
+
+        <div class="step-arrow" aria-hidden="true">▼</div>
+
+        <!-- STEP 3: JavaScript -->
+        <div class="step">
+          <div class="step-badge">STEP 3</div>
+          <div class="panel dark">
+            <h2 class="panel-title">JavaScript</h2>
+            <p class="step-note light">The validator used by the scanner above. The code below is read from the live function, so it's exactly what runs on this page.</p>
+            <div class="code-card">
+              <div class="code-head"><span>validator.js</span></div>
+              <pre class="code" id="jsCode"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 3. HOW ISBN-13 WORKS                                   -->
+  <!-- ===================================================== -->
+  <section id="how" class="section bg-how">
+    <div class="section-inner">
+      <div class="title-plate">
+        <h1>How ISBN-13 Works</h1>
+        <p class="subtitle">Every modern book has a 13-digit ID. The last digit is a check digit that catches most typing mistakes.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="panel parchment">
+          <h2 class="panel-title ink">What is an ISBN?</h2>
+          <p>The <b>International Standard Book Number</b> is a unique number given to each edition and format of a book. A hardcover and a paperback of the same title get different ISBNs. Since 1 January 2007, every ISBN has 13 digits. That format matches the <b>EAN-13</b> barcode printed on the back cover.</p>
+        </div>
+
+        <div class="panel parchment">
+          <h2 class="panel-title ink">The five parts</h2>
+          <div class="isbn-parts">
+            <span class="part p1">978</span><span class="dash">-</span>
+            <span class="part p2">0</span><span class="dash">-</span>
+            <span class="part p3">306</span><span class="dash">-</span>
+            <span class="part p4">40615</span><span class="dash">-</span>
+            <span class="part p5">7</span>
+          </div>
+          <ul class="legend">
+            <li><span class="sw p1"></span><span><b>Prefix (GS1)</b>: always 978 or 979, meaning "book"</span></li>
+            <li><span class="sw p2"></span><span><b>Registration group</b>: a country or language area (0 = English)</span></li>
+            <li><span class="sw p3"></span><span><b>Registrant</b>: the publisher</span></li>
+            <li><span class="sw p4"></span><span><b>Publication</b>: the specific title and edition</span></li>
+            <li><span class="sw p5"></span><span><b>Check digit</b>: computed from the other 12</span></li>
+          </ul>
+        </div>
+
+        <div class="panel parchment wide">
+          <h2 class="panel-title ink">The verification formula</h2>
+          <p>Give the 13 digits alternating weights of <b>1</b> and <b>3</b>, starting with 1. Multiply each digit by its weight and add the results. The ISBN is valid when that total is a multiple of 10:</p>
+          <div class="formula">
+            (d₁·1 + d₂·3 + d₃·1 + d₄·3 + … + d₁₂·3 + d₁₃·1) mod 10 = 0
+          </div>
+          <p>To <b>find</b> the check digit, add only the first 12 weighted digits (call that <i>S</i>):</p>
+          <div class="formula">check digit = (10 − (S mod 10)) mod 10</div>
+          <p class="small-note">The last "mod 10" turns a result of 10 into 0.</p>
+
+          <h3 class="ink">Worked example: 978-0-306-40615-?</h3>
+          <div class="table-wrap">
+            <table class="calc-table">
+              <thead>
+                <tr><th>Digit</th><td>9</td><td>7</td><td>8</td><td>0</td><td>3</td><td>0</td><td>6</td><td>4</td><td>0</td><td>6</td><td>1</td><td>5</td></tr>
+              </thead>
+              <tbody>
+                <tr><th>Weight</th><td>1</td><td>3</td><td>1</td><td>3</td><td>1</td><td>3</td><td>1</td><td>3</td><td>1</td><td>3</td><td>1</td><td>3</td></tr>
+                <tr><th>Product</th><td>9</td><td>21</td><td>8</td><td>0</td><td>3</td><td>0</td><td>6</td><td>12</td><td>0</td><td>18</td><td>1</td><td>15</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>S = 9 + 21 + 8 + 0 + 3 + 0 + 6 + 12 + 0 + 18 + 1 + 15 = <b>93</b></p>
+          <p>93 mod 10 = 3 → 10 − 3 = <b>7</b>. The full ISBN is <b>978-0-306-40615-7</b>. ✔</p>
+        </div>
+
+        <div class="panel parchment">
+          <h2 class="panel-title ink">Why 1 and 3?</h2>
+          <p>With alternating weights of 1 and 3, the check digit catches <b>every single-digit error</b>, like typing 5 instead of 6. It also catches most cases where two neighbouring digits get swapped. The one swap it misses is two neighbours that differ by exactly 5, like 1 and 6, because 3 − 1 = 2 and 2 × 5 = 10 ≡ 0 (mod 10).</p>
+        </div>
+
+        <div class="panel parchment">
+          <h2 class="panel-title ink">ISBN-10 → ISBN-13</h2>
+          <p>Older books used 10-digit ISBNs. To convert one, drop its old check digit, put <b>978</b> in front, and work out a new check digit with the 1-3 formula above.</p>
+          <p class="small-note">e.g. 0-306-40615-<s>2</s> → 978-0-306-40615-7</p>
+        </div>
+
+        <div class="panel dark wide">
+          <h2 class="panel-title">References</h2>
+          <ol class="refs">
+            <li>International ISBN Agency. <i>ISBN Users' Manual</i>, 7th ed. <a href="https://www.isbn-international.org/content/isbn-users-manual" target="_blank" rel="noopener">isbn-international.org/content/isbn-users-manual</a></li>
+            <li>International ISBN Agency. <i>What is an ISBN?</i> <a href="https://www.isbn-international.org/content/what-isbn" target="_blank" rel="noopener">isbn-international.org/content/what-isbn</a></li>
+            <li>ISO 2108:2017. <i>Information and documentation — International standard book number (ISBN).</i> <a href="https://www.iso.org/standard/65483.html" target="_blank" rel="noopener">iso.org/standard/65483.html</a></li>
+            <li>GS1. <i>How to calculate a check digit manually.</i> <a href="https://www.gs1.org/services/how-calculate-check-digit-manually" target="_blank" rel="noopener">gs1.org/services/how-calculate-check-digit-manually</a></li>
+            <li>Wikipedia. <i>ISBN: Check digits.</i> <a href="https://en.wikipedia.org/wiki/ISBN#ISBN-13_check_digit_calculation" target="_blank" rel="noopener">en.wikipedia.org/wiki/ISBN</a></li>
+            <li>Open Library Books API (used for book lookup). <a href="https://openlibrary.org/dev/docs/api/books" target="_blank" rel="noopener">openlibrary.org/dev/docs/api/books</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 4. DEVELOPERS                                          -->
+  <!-- ===================================================== -->
+  <section id="developers" class="section bg-dev">
+    <div class="section-inner">
+      <div class="title-plate">
+        <h1>Developers</h1>
+        <p class="subtitle">The librarians behind this project.</p>
+      </div>
+
+      <!-- To add a photo: replace the <div class="dev-photo">…</div> with
+           <img class="dev-photo" src="images/yourphoto.jpg" alt="Your Name"> -->
+      <div class="dev-grid">
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+        <article class="dev-card"><div class="dev-photo"><span>PHOTO</span></div><h3 class="dev-name">Developer Name</h3><p class="dev-role">Role</p></article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© ISBN 13 Scanner Project</p>
+  </footer>
+
+  <!-- Barcode decoding library (fallback for browsers without BarcodeDetector) -->
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/validator.js"></script>
+  <script src="js/java-sources.js"></script>
+  <script src="js/java-runner.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
