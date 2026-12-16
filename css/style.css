@@ -136,7 +136,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 .pixel-btn.alt { background: var(--parchment-dark); border-bottom-color: #a88d5c; }
 .pixel-btn.alt:hover:not(:disabled) { background: var(--parchment); }
 .pixel-btn.small { font-size: 9px; padding: 9px 11px; }
-#soundToggle { margin-left: 8px; }
 
 .pixel-input {
   font-family: var(--body);
@@ -315,18 +314,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 
 /* ===================== LOGIC ===================== */
 .steps { margin: 0; padding: 0; }
-.logic-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-}
-.logic-row > * { min-width: 0; }
-@media (min-width: 961px) and (min-height: 900px) {
-  .step.step-pseudo { position: sticky; top: 80px; }
-  .step-arrow.side { position: sticky; top: 45vh; align-self: start; margin-top: 300px; }
-}
-.step-arrow.side { align-self: center; margin: 0; }
 .step { position: relative; }
 .step-badge {
   display: inline-block;
@@ -520,13 +507,167 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 }
 .footer p { margin: 0; }
 
+/* ===================== SECTION DIVIDER ===================== */
+/* one-colour shelf edge with a soft shadow, like the lip of a bookshelf */
+.section + .section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  background: var(--leather-dark);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .55);
+  z-index: 2;
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 18px; height: 14px; }
+::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(0deg, var(--leather-dark) 0 8px, #2d1b0d 8px 16px);
+  border-left: 4px solid var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brass);
+  border: 4px solid var(--ink);
+  box-shadow: inset -4px -4px 0 #a8721c, inset 4px 4px 0 var(--brass-light);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--brass-light); }
+::-webkit-scrollbar-thumb:active { background: var(--burgundy-light); box-shadow: inset -4px -4px 0 var(--burgundy), inset 4px 4px 0 #d9665c; }
+::-webkit-scrollbar-corner { background: var(--leather-dark); }
+/* smaller bars inside code boxes and consoles */
+.code::-webkit-scrollbar, .console-out::-webkit-scrollbar, .paper-sheet::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar, .formula::-webkit-scrollbar { width: 10px; height: 10px; }
+.code::-webkit-scrollbar-track, .console-out::-webkit-scrollbar-track, .paper-sheet::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track, .formula::-webkit-scrollbar-track { background: #2d1b0d; border: none; }
+.code::-webkit-scrollbar-thumb, .console-out::-webkit-scrollbar-thumb, .paper-sheet::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb, .formula::-webkit-scrollbar-thumb { border-width: 2px; box-shadow: none; }
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--brass) var(--leather-dark); scrollbar-width: auto; }
+}
+
+/* ===================== ANIMATIONS ===================== */
+/* floating dust in the library light */
+.dust-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.section-inner { z-index: 1; }
+.dust {
+  position: absolute;
+  bottom: -10px;
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  background: var(--brass-light);
+  opacity: 0;
+  animation: dust var(--t, 14s) linear var(--d, 0s) infinite;
+}
+@keyframes dust {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: .7; }
+  50%  { transform: translate(var(--x, 30px), -55vh); }
+  90%  { opacity: .5; }
+  100% { transform: translate(0, -110vh); opacity: 0; }
+}
+
+/* scroll reveal: things step into place like old game sprites */
+.js .reveal { opacity: 0; }
+.js .reveal.in { opacity: 1; animation: rise .6s steps(6) var(--delay, 0s) backwards; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+.js .reveal-left.in  { animation-name: from-left; }
+.js .reveal-right.in { animation-name: from-right; }
+@keyframes from-left  { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes from-right { from { opacity: 0; transform: translateX(40px); }  to { opacity: 1; transform: none; } }
+
+/* typewriter headings */
+.title-plate h1 .word { display: inline-block; white-space: nowrap; }
+.title-plate h1 .ch { display: inline-block; opacity: 0; }
+.title-plate.in h1 .ch { animation: pop .18s steps(2) calc(var(--i) * 45ms + .2s) both; }
+@keyframes pop {
+  0%   { opacity: 0; transform: translateY(-10px) scale(1.4); }
+  100% { opacity: 1; transform: none; }
+}
+/* candle-light flicker on headings */
+.title-plate h1 { animation: flicker 4s steps(1) infinite; }
+@keyframes flicker {
+  0%, 100% { text-shadow: 4px 4px 0 var(--ink), 0 0 12px rgba(246, 207, 110, .35); }
+  47%      { text-shadow: 4px 4px 0 var(--ink), 0 0 4px rgba(246, 207, 110, .15); }
+  52%      { text-shadow: 4px 4px 0 var(--ink), 0 0 16px rgba(246, 207, 110, .45); }
+}
+.title-plate.in .subtitle { animation: fade-in .8s steps(5) .9s both; }
+.title-plate .subtitle::after { content: "_"; margin-left: 4px; color: var(--brass-light); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* brand book bobs a little */
+.brand-book { animation: bob 1.6s steps(2) infinite; }
+.brand:hover span:last-child { animation: shake .3s steps(3); }
+@keyframes shake { 33% { transform: translateX(-2px); } 66% { transform: translateX(2px); } }
+
+/* nav links: pixel underline grows in */
+.nav a { position: relative; }
+.nav a::after {
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: 3px; height: 3px;
+  background: var(--brass-light); transform: scaleX(0); transform-origin: left;
+  transition: transform .2s steps(4);
+}
+.nav a:hover::after { transform: scaleX(1); }
+.nav a.current::after { background: var(--ink); transform: scaleX(1); }
+
+/* shine sweep across main buttons */
+.pixel-btn { overflow: hidden; }
+.pixel-btn::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 25%;
+  background: rgba(255, 255, 255, .35); transform: skewX(-20deg);
+  animation: shine 3.5s steps(10) infinite;
+}
+.pixel-btn.alt::before, .pixel-btn:disabled::before { display: none; }
+@keyframes shine { 0%, 70% { left: -40%; } 100% { left: 130%; } }
+
+/* panels lift when hovered */
+.how-grid .panel { transition: transform .15s steps(3); }
+.how-grid .panel:hover { transform: translateY(-4px); }
+
+/* ISBN parts drop in one by one */
+.isbn-parts.in .part { animation: drop .4s steps(4) both; }
+.isbn-parts.in .part.p1 { animation-delay: .1s; }
+.isbn-parts.in .part.p2 { animation-delay: .25s; }
+.isbn-parts.in .part.p3 { animation-delay: .4s; }
+.isbn-parts.in .part.p4 { animation-delay: .55s; }
+.isbn-parts.in .part.p5 { animation-delay: .7s; animation-name: drop-glow; }
+@keyframes drop { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+@keyframes drop-glow {
+  0%   { opacity: 0; transform: translateY(-24px); }
+  60%  { opacity: 1; transform: none; box-shadow: 0 0 0 4px var(--brass-light); }
+  100% { box-shadow: none; }
+}
+
+/* formula box glows softly */
+.formula { animation: glow 3s steps(6) infinite alternate; }
+@keyframes glow { to { box-shadow: 0 0 18px rgba(226, 169, 59, .35); } }
+
+/* book card slides out like pulling it from a shelf */
+.book-card { animation: pull .45s steps(5) both; }
+@keyframes pull { from { opacity: 0; transform: translateX(-30px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+.result-msg, .result-isbn { animation: fade-in .4s steps(4) both; }
+
+/* developer cards wiggle on hover, photo frame shimmers */
+.dev-card:hover { transform: translateY(-6px) rotate(-1deg); }
+.dev-card:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); }
+.dev-photo span { animation: blink 1.4s steps(1) infinite; }
+
+/* running console prompt blinks */
+.console-in input:not(:disabled) { caret-color: var(--brass-light); }
+.console-in:has(input:not(:disabled)) .prompt { animation: blink .8s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal, .title-plate h1 .ch { opacity: 1 !important; transform: none !important; }
+  .dust-layer { display: none; }
+}
+
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 960px) {
   .scanner-grid, .how-grid { grid-template-columns: 1fr; }
-  .logic-row { grid-template-columns: 1fr; }
-  .step-pseudo { order: -1; }
-  .step-java { order: 1; }
-  .step-arrow.side { transform: rotate(-90deg); justify-self: center; }
   .dev-grid { grid-template-columns: repeat(2, 1fr); }
   .section { background-attachment: scroll; }
 }
@@ -535,7 +676,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
   .topbar { flex-wrap: wrap; padding: 8px 12px; }
   .nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
   .nav a { font-size: 8px; padding: 8px 6px; }
-  #soundToggle { margin-left: auto; }
   .isbn-form { flex-direction: column; }
   .book-card { grid-template-columns: 1fr; }
   .book-cover { margin: 0 auto; }

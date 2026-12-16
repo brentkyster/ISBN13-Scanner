@@ -1,8 +1,6 @@
 // 8-bit sound effects made with the Web Audio API (no audio files needed).
 const SFX = (() => {
   let ctx = null;
-  let enabled = true;
-  try { enabled = localStorage.getItem("pixel-sfx") !== "off"; } catch (e) {}
 
   function audio() {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -12,7 +10,6 @@ const SFX = (() => {
 
   // play a list of [frequency, duration] notes one after another
   function notes(list, type = "square", volume = 0.06) {
-    if (!enabled) return;
     const ac = audio();
     let t = ac.currentTime;
     for (const [freq, dur] of list) {
@@ -31,7 +28,6 @@ const SFX = (() => {
 
   // short noise burst, like turning a page
   function page() {
-    if (!enabled) return;
     const ac = audio();
     const len = Math.floor(ac.sampleRate * 0.12);
     const buffer = ac.createBuffer(1, len, ac.sampleRate);
@@ -56,11 +52,5 @@ const SFX = (() => {
     beep: () => notes([[1568, 0.12]], "square", 0.07),
     run: () => notes([[392, 0.06], [523, 0.06], [659, 0.1]]),
     page,
-    get enabled() { return enabled; },
-    toggle() {
-      enabled = !enabled;
-      try { localStorage.setItem("pixel-sfx", enabled ? "on" : "off"); } catch (e) {}
-      return enabled;
-    },
   };
 })();

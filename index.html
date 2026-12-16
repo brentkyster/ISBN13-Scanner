@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -23,7 +24,6 @@
       <a href="#how" data-sfx="click">How it works</a>
       <a href="#developers" data-sfx="click">Developers</a>
     </nav>
-    <button id="soundToggle" class="pixel-btn small" title="Toggle sound effects">♪ ON</button>
   </header>
 
   <!-- ===================================================== -->
@@ -101,21 +101,8 @@
       </div>
 
       <div class="steps">
-        <div class="logic-row">
-          <!-- STEP 2: Java (left) -->
-        <div class="step step-java">
-          <div class="step-badge">STEP 2</div>
-          <div class="panel dark">
-            <h2 class="panel-title">Java</h2>
-            <p class="step-note light">Three Java versions, one per file. Press <b>RUN</b> to start one, then type into its console like you would in a terminal.</p>
-            <div class="java-list" id="javaList"></div>
-          </div>
-        </div>
-
-        <div class="step-arrow side" aria-hidden="true">◀</div>
-
-          <!-- STEP 1: Pseudocode (right) -->
-        <div class="step step-pseudo">
+        <!-- STEP 1: Pseudocode -->
+        <div class="step">
           <div class="step-badge">STEP 1</div>
           <div class="panel parchment">
             <h2 class="panel-title ink">Pseudocode</h2>
@@ -158,6 +145,17 @@
 END</pre>
           </div>
         </div>
+
+        <div class="step-arrow" aria-hidden="true">▼</div>
+
+        <!-- STEP 2: Java -->
+        <div class="step">
+          <div class="step-badge">STEP 2</div>
+          <div class="panel dark">
+            <h2 class="panel-title">Java</h2>
+            <p class="step-note light">Three Java versions, one per file. Press <b>RUN</b> to start one, then type into its console like you would in a terminal.</p>
+            <div class="java-list" id="javaList"></div>
+          </div>
         </div>
 
         <div class="step-arrow" aria-hidden="true">▼</div>
@@ -288,6 +286,10 @@ END</pre>
       </div>
     </div>
   </section>
+
+  <!-- Background music: put your file at audio/bgmusic.mp3 (or change the src below).
+       It starts after the visitor's first click or key press, because browsers block autoplay. -->
+  <audio id="bgMusic" src="audio/bgmusic.mp3" loop preload="auto"></audio>
 
   <footer class="footer">
     <p>© ISBN 13 Scanner Project</p>
