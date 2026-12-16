@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ------------------------------------------------------------------
-// Animations: typewriter titles, scroll reveals, floating dust
+// Animations: typewriter titles and scroll reveals
 // ------------------------------------------------------------------
 function setupAnimations() {
   // split each section title into letters so they can pop in one by one
@@ -147,21 +147,4 @@ function setupAnimations() {
   window.addEventListener("resize", queueReveal);
   window.addEventListener("load", revealVisible);
   revealVisible();
-
-  // a few specks of dust floating up through each section
-  document.querySelectorAll(".section").forEach(section => {
-    const layer = document.createElement("div");
-    layer.className = "dust-layer";
-    for (let i = 0; i < 16; i++) {
-      const d = document.createElement("span");
-      d.className = "dust";
-      d.style.left = Math.random() * 100 + "%";
-      d.style.setProperty("--s", (Math.random() < 0.7 ? 4 : 6) + "px");
-      d.style.setProperty("--t", 10 + Math.random() * 12 + "s");
-      d.style.setProperty("--d", -Math.random() * 20 + "s");
-      d.style.setProperty("--x", (Math.random() * 80 - 40).toFixed(0) + "px");
-      layer.appendChild(d);
-    }
-    section.prepend(layer);
-  });
 }

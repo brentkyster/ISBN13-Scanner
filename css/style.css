@@ -546,26 +546,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 }
 
 /* ===================== ANIMATIONS ===================== */
-/* floating dust in the library light */
-.dust-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.section-inner { z-index: 1; }
-.dust {
-  position: absolute;
-  bottom: -10px;
-  width: var(--s, 4px);
-  height: var(--s, 4px);
-  background: var(--brass-light);
-  opacity: 0;
-  animation: dust var(--t, 14s) linear var(--d, 0s) infinite;
-}
-@keyframes dust {
-  0%   { transform: translate(0, 0); opacity: 0; }
-  10%  { opacity: .7; }
-  50%  { transform: translate(var(--x, 30px), -55vh); }
-  90%  { opacity: .5; }
-  100% { transform: translate(0, -110vh); opacity: 0; }
-}
-
 /* scroll reveal: things step into place like old game sprites */
 .js .reveal { opacity: 0; }
 .js .reveal.in { opacity: 1; animation: rise .6s steps(6) var(--delay, 0s) backwards; }
@@ -586,20 +566,12 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
   0%   { opacity: 0; transform: translateY(-10px) scale(1.4); }
   100% { opacity: 1; transform: none; }
 }
-/* candle-light flicker on headings */
-.title-plate h1 { animation: flicker 4s steps(1) infinite; }
-@keyframes flicker {
-  0%, 100% { text-shadow: 4px 4px 0 var(--ink), 0 0 12px rgba(246, 207, 110, .35); }
-  47%      { text-shadow: 4px 4px 0 var(--ink), 0 0 4px rgba(246, 207, 110, .15); }
-  52%      { text-shadow: 4px 4px 0 var(--ink), 0 0 16px rgba(246, 207, 110, .45); }
-}
+/* soft candle-light glow on headings */
+.title-plate h1 { text-shadow: 4px 4px 0 var(--ink), 0 0 12px rgba(246, 207, 110, .35); }
 .title-plate.in .subtitle { animation: fade-in .8s steps(5) .9s both; }
-.title-plate .subtitle::after { content: "_"; margin-left: 4px; color: var(--brass-light); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* brand book bobs a little */
-.brand-book { animation: bob 1.6s steps(2) infinite; }
 .brand:hover span:last-child { animation: shake .3s steps(3); }
 @keyframes shake { 33% { transform: translateX(-2px); } 66% { transform: translateX(2px); } }
 
@@ -612,16 +584,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 }
 .nav a:hover::after { transform: scaleX(1); }
 .nav a.current::after { background: var(--ink); transform: scaleX(1); }
-
-/* shine sweep across main buttons */
-.pixel-btn { overflow: hidden; }
-.pixel-btn::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 25%;
-  background: rgba(255, 255, 255, .35); transform: skewX(-20deg);
-  animation: shine 3.5s steps(10) infinite;
-}
-.pixel-btn.alt::before, .pixel-btn:disabled::before { display: none; }
-@keyframes shine { 0%, 70% { left: -40%; } 100% { left: 130%; } }
 
 /* panels lift when hovered */
 .how-grid .panel { transition: transform .15s steps(3); }
@@ -642,18 +604,16 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 }
 
 /* formula box glows softly */
-.formula { animation: glow 3s steps(6) infinite alternate; }
-@keyframes glow { to { box-shadow: 0 0 18px rgba(226, 169, 59, .35); } }
+.formula { box-shadow: 0 0 18px rgba(226, 169, 59, .3); }
 
 /* book card slides out like pulling it from a shelf */
 .book-card { animation: pull .45s steps(5) both; }
 @keyframes pull { from { opacity: 0; transform: translateX(-30px) rotate(-2deg); } to { opacity: 1; transform: none; } }
 .result-msg, .result-isbn { animation: fade-in .4s steps(4) both; }
 
-/* developer cards wiggle on hover, photo frame shimmers */
+/* developer cards wiggle on hover */
 .dev-card:hover { transform: translateY(-6px) rotate(-1deg); }
 .dev-card:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); }
-.dev-photo span { animation: blink 1.4s steps(1) infinite; }
 
 /* running console prompt blinks */
 .console-in input:not(:disabled) { caret-color: var(--brass-light); }
@@ -662,7 +622,6 @@ h1, h2, h3 { font-family: var(--head); font-weight: normal; line-height: 1.5; ma
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal, .title-plate h1 .ch { opacity: 1 !important; transform: none !important; }
-  .dust-layer { display: none; }
 }
 
 /* ===================== RESPONSIVE ===================== */
